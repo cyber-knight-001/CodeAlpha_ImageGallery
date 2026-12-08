@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo_Gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <h1>Nemo's Photo Gallery</h1>
+
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <h2>Explore Our Gallery</h2>
+            <p>Discover beatuful moments captured through photography.</p>
+        </section>
+
+        <section class="gallery-section">
+            <h2>Our Collection</h2>
+            <div class="filter-btns">
+                <button class="filter-btn active" data-category="All">All</button>
+                
+                <button class="filter-btn" data-category="Nature">Nature</button>
+
+                <button class="filter-btn" data-category="Architecure">Architecture</button>
+
+                <button class="filter-btn" data-category="People">People</button>
+
+                <button class="filter-btn" data-category="Art">Art</button>
+            </div>
+            
+            <div class="gallery" id="gallery"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
