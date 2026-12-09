@@ -2,22 +2,22 @@ const images = [
     {
         title: "Beatiful Nature",
         category: "Nature",
-        src: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8"
+        src: "assets/nature/nature1.jpg"
     },
     {
         title: "City Architecture",
         category: "Architecture",
-        src: "https://www.google.com/imgres?q=city%20architecture&imgurl=https%3A%2F%2Flookaside.instagram.com%2Fseo%2Fgoogle_widget%2Fcrawler%2F%3Fmedia_id%3D3926382465126838834&imgrefurl=https%3A%2F%2Fwww.instagram.com%2Fp%2FDZ9UAyWNTIy%2F&docid=gJvjJkPaMvATlM&tbnid=6gMdneD1DqkYwM&vet=12ahUKEwjs6Jeb38OYAxU8YUEAHf8qByUQnPAOegUIugIQAA..i&w=2342&h=1535&hcb=2&ved=2ahUKEwjs6Jeb38OYAxU8YUEAHf8qByUQnPAOegUIugIQAA"
+        src: "assets/arch/city9.jpg"
     },
     {
         title: "Mountain Landscape",
         category: "Nature",
-        src: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b"
+        src: "assets/nature/nature7.jpg"
     },
     {
         title: "Creative Art",
         category: "Art",
-        src: "https://images.unsplash.com/photo-1541961017774-22349e4a1262"
+        src: "assets/art/art1.jpg"
     },
     {
         title: "Urban Life",
@@ -28,12 +28,111 @@ const images = [
         title: "Mordern Building",
         category: "Architecture",
         src: "https://images.unsplash.com/photo-1487958449943-2429e8be8625"
+    },
+    {
+        title: "Beatiful Nature",
+        category: "Nature",
+        src: "assets/nature/nature2.jpg"
+    },
+    {
+        title: "City Architecture",
+        category: "Architecture",
+        src: "assets/arch/arch2.jpg"
+    },
+    {
+        title: "Mountain Landscape",
+        category: "Nature",
+        src: "assets/nature/nature3.jpg"
+    },
+    {
+        title: "Creative Art",
+        category: "Art",
+        src: "assets/art/art2.jpg"
+    },
+    {
+        title: "Urban Life",
+        category: "People",
+        src: "assets/people/people1.jpg"
+    },
+    {
+        title: "Mordern Building",
+        category: "Architecture",
+        src: "assets/arch/arch1.jpg"
+    },
+    {
+        title: "Beatiful Nature",
+        category: "Nature",
+        src: "assets/nature/nature3.jpg"
+    },
+    {
+        title: "City Architecture",
+        category: "Architecture",
+        src: "assets/arch/arch3.jpg"
+    },
+    {
+        title: "Mountain Landscape",
+        category: "Nature",
+        src: "assets/nature/nature4.jpg"
+    },
+    {
+        title: "Creative Art",
+        category: "Art",
+        src: "assets/art/art3.jpg"
+    },
+    {
+        title: "Urban Life",
+        category: "People",
+        src: "assets/people/people2.jpg"
+    },
+    {
+        title: "Mordern Building",
+        category: "Architecture",
+        src: "assets/arch/arch4.jpg"
+    },
+    {
+        title: "Beatiful Nature",
+        category: "Nature",
+        src: "assets/nature/nature6.jpg"
+    },
+    {
+        title: "City Architecture",
+        category: "Architecture",
+        src: "assets/arch/arch6.jpg"
+    },
+    {
+        title: "Mountain Landscape",
+        category: "Nature",
+        src: "assets/nature/nature5.jpg"
+    },
+    {
+        title: "Creative Art",
+        category: "Art",
+        src: "assets/art/art4.jpg"
+    },
+    {
+        title: "Urban Life",
+        category: "People",
+        src: "assets/people/people3.jpg"
+    },
+    {
+        title: "Mordern Building",
+        category: "Architecture",
+        src: "assets/arch/arch5.jpg"
     }
 ];
 
 const gallery = document.getElementById("gallery");
 
 const filterButtons = document.querySelectorAll(".filter-btn");
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+
+const closeBtn = document.getElementById("closeBtn");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn")
+
+let currentIndex = 0;
 
 function displaImages(imageList) {
     gallery.innerHTML = "";
@@ -42,11 +141,48 @@ function displaImages(imageList) {
     const img = document.createElement("img")
     img.src = image.src;
     img.alt = image.title;
+    img.addEventListener("click", () => {
+        currentIndex = images.indexOf(image);
+        openLightbox(currentIndex);
+    });
     gallery.appendChild(img);
 });
 }
 
 displaImages(images)
+
+function openLightbox(index) {
+    currentIndex = index;
+
+    lightboxImage.src =images[currentIndex].src;
+    lightboxImage.alt = images[currentIndex].title
+    lightbox.classList.add("active");
+}
+
+function closeLightbox() {
+    lightbox.classList.remove("active")
+}
+
+function showNextImage() {
+    currentIndex++;
+
+    if (currentIndex >= images.length) {
+        currentIndex = 0;
+    }
+    openLightbox(currentIndex);
+}
+
+function showPreviousImage() {
+    currentIndex--;
+     if (currentIndex < 0) {
+        currentIndex = images.length - 1;
+     }
+     openLightbox(currentIndex);
+}
+
+closeBtn.addEventListener("click", closeLightbox);
+nextBtn.addEventListener("click", showNextImage);
+prevBtn.addEventListener("click", showPreviousImage);
 
 filterButtons.forEach((button) => {
 
