@@ -7,7 +7,7 @@ const images = [
     {
         title: "City Architecture",
         category: "Architecture",
-        src: "https://images.unsplash.com/photo-151181966892-d7d671e672a2"
+        src: "https://www.google.com/imgres?q=city%20architecture&imgurl=https%3A%2F%2Flookaside.instagram.com%2Fseo%2Fgoogle_widget%2Fcrawler%2F%3Fmedia_id%3D3926382465126838834&imgrefurl=https%3A%2F%2Fwww.instagram.com%2Fp%2FDZ9UAyWNTIy%2F&docid=gJvjJkPaMvATlM&tbnid=6gMdneD1DqkYwM&vet=12ahUKEwjs6Jeb38OYAxU8YUEAHf8qByUQnPAOegUIugIQAA..i&w=2342&h=1535&hcb=2&ved=2ahUKEwjs6Jeb38OYAxU8YUEAHf8qByUQnPAOegUIugIQAA"
     },
     {
         title: "Mountain Landscape",
@@ -38,7 +38,7 @@ const filterButtons = document.querySelectorAll(".filter-btn");
 function displaImages(imageList) {
     gallery.innerHTML = "";
 
-    images.forEach((image) => {
+    imageList.forEach((image) => {
     const img = document.createElement("img")
     img.src = image.src;
     img.alt = image.title;
